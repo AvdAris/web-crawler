@@ -4,6 +4,9 @@ namespace App\Repositories;
 
 use App\Models\Product;
 use PDO;
+use DateTime;
+use DateTimeZone;
+use DateTimeInterface;
 
 class ProductRepository
 {
@@ -38,6 +41,11 @@ class ProductRepository
                 :availability,
                 :scraped_at
             )
+            ON CONFLICT(url) DO UPDATE SET
+                title = excluded.title,
+                price = excluded.price,
+                availability = excluded.availability,
+                scraped_at = excluded.scraped_at
             '
         );
 
@@ -46,7 +54,7 @@ class ProductRepository
             'title' => $product->title,
             'price' => $product->price,
             'availability' => $product->availability,
-            'scraped_at' => date('Y-m-d H:i:s'),
+            'scraped_at' => (new DateTime('now', new DateTimeZone('UTC')))->format(DateTimeInterface::ATOM)
         ]);
     }
 
@@ -56,7 +64,7 @@ class ProductRepository
             '
             CREATE TABLE IF NOT EXISTS products (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                url TEXT NOT NULL,
+                url TEXT NOT NULL UNIQUE,
                 title TEXT NOT NULL,
                 price TEXT NOT NULL,
                 availability TEXT NOT NULL,
