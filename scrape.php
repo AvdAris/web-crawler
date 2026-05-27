@@ -26,9 +26,8 @@ $parser = new HtmlProductParser(
     logger: $logger
 );
 
-$productRepository = new ProductRepository(
-    databasePath: __DIR__ . '/storage/products.sqlite'
-);
+$pdo = new PDO('sqlite:' . __DIR__ . '/storage/products.sqlite');
+$productRepository = new ProductRepository($pdo);
 
 $scraper = new ProductScraper(
     httpClient: $httpClient,

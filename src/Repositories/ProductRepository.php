@@ -12,9 +12,9 @@ class ProductRepository
 {
     private PDO $connection;
 
-    public function __construct(string $databasePath)
+    public function __construct(PDO $connection)
     {
-        $this->connection = new PDO("sqlite:{$databasePath}");
+        $this->connection = $connection;
 
         $this->connection->setAttribute(
             PDO::ATTR_ERRMODE,
