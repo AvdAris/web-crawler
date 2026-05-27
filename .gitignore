@@ -1,3 +1,4 @@
 /vendor/
 storage/products.sqlite
 storage/log.txt
+.phpunit.result.cache
