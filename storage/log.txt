@@ -1,0 +1,5 @@
+[2026-05-27 14:43:03] [WARNING] Missing field 'price' for URL: https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html
+[2026-05-27 14:43:04] [WARNING] Missing field 'price' for URL: https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html
+[2026-05-27 14:43:05] [WARNING] Missing field 'price' for URL: https://books.toscrape.com/catalogue/soumission_998/index.html
+[2026-05-27 14:43:05] [WARNING] Missing field 'price' for URL: https://books.toscrape.com/catalogue/sharp-objects_997/index.html
+[2026-05-27 14:43:06] [ERROR] Failed to fetch URL after 1 retry attempt(s): https://books.toscrape.com/does-not-exist
